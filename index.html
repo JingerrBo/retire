@@ -1,501 +1,161 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>傷寒論講義</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "Microsoft JhengHei", "微軟正黑體", Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            overflow: hidden;
-        }
-        .slides-container {
-            width: 100vw;
-            height: 100vh;
-            position: relative;
-        }
-        .slide {
-            width: 100%;
-            height: 100%;
-            display: none;
-            padding: 60px;
-            background: white;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-        .slide.active {
-            display: flex;
-            flex-direction: column;
-            animation: slideIn 0.5s ease-out;
-        }
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        h1 {
-            font-size: 48px;
-            color: #667eea;
-            margin-bottom: 20px;
-            border-bottom: 4px solid #764ba2;
-            padding-bottom: 15px;
-        }
-        h2 {
-            font-size: 36px;
-            color: #764ba2;
-            margin-bottom: 25px;
-        }
-        h3 {
-            font-size: 28px;
-            color: #667eea;
-            margin: 20px 0 15px 0;
-        }
-        .content {
-            flex: 1;
-            overflow-y: auto;
-        }
-        ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        li {
-            font-size: 22px;
-            line-height: 1.8;
-            margin: 15px 0;
-            padding-left: 30px;
-            position: relative;
-        }
-        li:before {
-            content: "▶";
-            position: absolute;
-            left: 0;
-            color: #667eea;
-        }
-        .highlight {
-            background: linear-gradient(120deg, #ffd89b 0%, #19547b 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: bold;
-        }
-        .formula-box {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 25px;
-            border-radius: 15px;
-            margin: 20px 0;
-            border-left: 5px solid #667eea;
-        }
-        .formula-box h4 {
-            color: #764ba2;
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-        .formula-box p {
-            font-size: 20px;
-            line-height: 1.8;
-        }
-        .controls {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            display: flex;
-            gap: 15px;
-            z-index: 1000;
-        }
-        button {
-            padding: 15px 30px;
-            font-size: 18px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .slide-number {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            font-size: 20px;
-            color: white;
-            background: rgba(0,0,0,0.5);
-            padding: 10px 20px;
-            border-radius: 25px;
-        }
-        .title-slide {
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        .title-slide h1 {
-            color: white;
-            font-size: 72px;
-            border: none;
-            margin-bottom: 30px;
-        }
-        .title-slide p {
-            color: white;
-            font-size: 32px;
-            margin: 15px 0;
-        }
-        .comparison-table {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin: 20px 0;
-        }
-        .table-cell {
-            background: #f5f7fa;
-            padding: 20px;
-            border-radius: 10px;
-            border: 2px solid #667eea;
-        }
-    </style>
+<meta charset="utf-8">
+<title>退休試算｜我需要多少報酬率？</title>
+<meta name="claude:search" content="退休規劃試算工具。輸入年齡、資產、每月投入與支出，算出達成退休目標所需的年報酬率，並與標普500、台灣50等指數比較，還有資產跑道圖與調整建議。類似 FIRE 計算機。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f6;--panel:#fff;--ink:#14213d;--mute:#5d6b85;--line:#d9dfeb;--acc:#2a4bd7;--ok:#127a5a;--warn:#b8650b;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--panel:#171f33;--ink:#e8ecf6;--mute:#93a0bb;--line:#2a3550;--acc:#7e9bff;--ok:#4cc9a0;--warn:#f0a04b;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--panel:#171f33;--ink:#e8ecf6;--mute:#93a0bb;--line:#2a3550;--acc:#7e9bff;--ok:#4cc9a0;--warn:#f0a04b;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.02em}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel+.panel{margin-top:16px}
+.f{margin-bottom:14px}
+.f .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.f label{color:var(--mute);font-size:13px}
+.f input[type=number]{width:118px;text-align:right;font:600 15px inherit;font-family:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:2px 0}
+.f input[type=number]:focus{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:4px 0 0}
+h2{font-size:14px;margin:0 0 10px;color:var(--mute);font-weight:600}
+.hero{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.big{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:13px;border:1px solid currentColor}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.kv div{border-top:2px solid var(--line);padding-top:6px}
+.kv b{display:block;font-size:18px}
+.kv span{color:var(--mute);font-size:12px}
+.scroll{overflow-x:auto}
+svg text{font-family:inherit}
+.tips{margin:0;padding-left:18px}
+.tips li{margin-bottom:6px}
+.note{color:var(--mute);font-size:12px;margin-top:10px}
+</style>
 </head>
 <body>
-    <div class="slides-container">
-        <!-- Slide 1: Title -->
-        <div class="slide active title-slide">
-            <h1>傷寒論</h1>
-            <p>誤治與邪熱利專題</p>
-            <p style="font-size: 24px; margin-top: 40px;">太陽病辨證與治療</p>
-        </div>
-
-        <!-- Slide 2: 治療原則 -->
-        <div class="slide">
-            <h1>中醫治療原則</h1>
-            <div class="content">
-                <h3>基本原則</h3>
-                <ul>
-                    <li><span class="highlight">該先截表就先截表</span></li>
-                    <li>如果應該截表而沒有先截表，就會出現<span class="highlight">逆</span>（逆反）的狀況</li>
-                    <li>太陽病外證未解不可下，下之為逆</li>
-                </ul>
-                <div class="formula-box">
-                    <h4>誤治後果</h4>
-                    <p>表證未解而誤用攻下法，邪氣會往裡闖，可能出現：</p>
-                    <ul>
-                        <li>喘</li>
-                        <li>下利（腹瀉）</li>
-                        <li>胸滿</li>
-                        <li>結胸</li>
-                        <li>痞證</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 3: 誤治條文 -->
-        <div class="slide">
-            <h1>太陽病誤治</h1>
-            <div class="content">
-                <h3>條文解析</h3>
-                <ul>
-                    <li>太陽病，先發汗不解而復下，脈浮者不愈</li>
-                    <li>表證都還在，不應該用攻下法</li>
-                    <li><span class="highlight">本發汗而復下之，所謂逆</span></li>
-                    <li><span class="highlight">若先發汗，治不為逆</span></li>
-                </ul>
-                <div class="formula-box">
-                    <h4>重點提示</h4>
-                    <p>治療順序很重要：先處理表證（發汗），再考慮裡證（攻下）</p>
-                    <p>如果順序顛倒，就是「逆」，會導致病情加重</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 4: 邪熱利概念 -->
-        <div class="slide">
-            <h1>邪熱利</h1>
-            <div class="content">
-                <h3>病機分析</h3>
-                <ul>
-                    <li>太陽病二三日，不能臥，心下痞硬</li>
-                    <li>此為有寒飲在腸胃</li>
-                    <li>誤用攻下後，<span class="highlight">利遂不止</span></li>
-                    <li>邪熱往大腸、小腸、下焦移動</li>
-                </ul>
-                <div class="formula-box">
-                    <h4>「邪熱」的理解</h4>
-                    <p>不要把「熱」當成溫度的熱或冰冷</p>
-                    <p>應該理解為：<span class="highlight">外邪進入身體後的熱象</span></p>
-                    <p>熱入大腸、下焦導致腹瀉不止</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 5: 葛根芩連湯 -->
-        <div class="slide">
-            <h1>葛根芩連湯</h1>
-            <div class="content">
-                <h3>方劑組成與應用</h3>
-                <div class="formula-box">
-                    <h4>組成藥物</h4>
-                    <p><span class="highlight">葛根、黃芩、黃連、甘草</span></p>
-                </div>
-                <h3>主治證型</h3>
-                <ul>
-                    <li><span class="highlight">協熱利</span>（邪熱下利）</li>
-                    <li>有表證存在（太陽病）</li>
-                    <li>腹瀉不止，利下不停</li>
-                    <li>脈數或促</li>
-                </ul>
-                <h3>葛根的功效</h3>
-                <ul>
-                    <li>解表藥（治療外感）</li>
-                    <li>升陽藥</li>
-                    <li>生津止渴</li>
-                    <li>申經止痛</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Slide 6: 理中湯 -->
-        <div class="slide">
-            <h1>理中湯</h1>
-            <div class="content">
-                <h3>方劑特點</h3>
-                <div class="formula-box">
-                    <h4>主要功效</h4>
-                    <p>理中焦（調理脾胃中焦）</p>
-                    <p>處理<span class="highlight">寒性腹瀉</span></p>
-                </div>
-                <h3>應用時機</h3>
-                <ul>
-                    <li>太陽病誤治後的下利</li>
-                    <li>屬於虛寒證型</li>
-                    <li>中焦虛寒導致的腹瀉</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Slide 7: 兩方對比 -->
-        <div class="slide">
-            <h1>葛根芩連湯 vs 理中湯</h1>
-            <div class="content">
-                <h3>鑑別要點</h3>
-                <div class="comparison-table">
-                    <div class="table-cell">
-                        <h4 style="color: #667eea;">葛根芩連湯</h4>
-                        <ul style="font-size: 18px;">
-                            <li>熱證下利</li>
-                            <li>有表證（外感）</li>
-                            <li>黃芩、黃連清熱</li>
-                            <li>葛根解表升陽</li>
-                            <li>脈數或促</li>
-                        </ul>
-                    </div>
-                    <div class="table-cell">
-                        <h4 style="color: #764ba2;">理中湯</h4>
-                        <ul style="font-size: 18px;">
-                            <li>寒證下利</li>
-                            <li>中焦虛寒</li>
-                            <li>溫中健脾</li>
-                            <li>無明顯表證</li>
-                            <li>脈沉遲無力</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="formula-box">
-                    <h4>考試重點</h4>
-                    <p>邪熱利為什麼叫「邪熱」？</p>
-                    <p>葛根芩連湯主治什麼證型的下利？</p>
-                    <p>理中湯主治什麼證型的下利？</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 8: 脈象分析 -->
-        <div class="slide">
-            <h1>誤治後的脈象變化</h1>
-            <div class="content">
-                <h3>各種脈象與病證</h3>
-                <ul>
-                    <li><span class="highlight">脈促不結胸者</span> → 此為欲愈也</li>
-                    <li><span class="highlight">脈浮者必結胸</span></li>
-                    <li><span class="highlight">脈緊者必咽痛</span></li>
-                    <li><span class="highlight">脈弦者必兩脅拘急</span></li>
-                    <li><span class="highlight">脈細數者頭痛未止</span></li>
-                    <li><span class="highlight">脈沉緊者必欲嘔</span></li>
-                    <li><span class="highlight">脈沉滑者協熱利</span></li>
-                    <li><span class="highlight">脈浮滑者必下血</span></li>
-                </ul>
-                <div class="formula-box">
-                    <h4>重要提醒</h4>
-                    <p>這些脈象變化都是在<span class="highlight">誤治之後</span>才出現</p>
-                    <p>不是說有這個脈就一定有這個症狀</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 9: 結胸與痞證 -->
-        <div class="slide">
-            <h1>結胸與痞證</h1>
-            <div class="content">
-                <h3>病機概述</h3>
-                <ul>
-                    <li>誤下之後，邪氣內陷</li>
-                    <li>表證未解而攻下，導致邪氣往裡闖</li>
-                    <li>可能形成結胸或痞證</li>
-                </ul>
-                <div class="formula-box">
-                    <h4>宿有寒飲</h4>
-                    <p>不下自利，復下之，結胸之欲</p>
-                    <p>不能臥，但欲起，心下必痞</p>
-                </div>
-                <h3>後續章節預告</h3>
-                <ul>
-                    <li>小結胸</li>
-                    <li>大結胸</li>
-                    <li>寒實結胸</li>
-                    <li>熱實結胸</li>
-                    <li>與痞證的鑑別診斷</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Slide 10: 臨床應用 -->
-        <div class="slide">
-            <h1>臨床應用心得</h1>
-            <div class="content">
-                <h3>老師的經驗分享</h3>
-                <ul>
-                    <li>出國必帶葛根芩連湯（預防水土不服）</li>
-                    <li>無縮中藥4.5克/天即有效</li>
-                    <li>熱證腹瀉皆可使用</li>
-                </ul>
-                <div class="formula-box">
-                    <h4>去濕的方法</h4>
-                    <p>中醫處理「濕」有多種方法：</p>
-                    <ul>
-                        <li>苦寒能燥濕</li>
-                        <li>苦溫能燥濕</li>
-                        <li>淡滲能利濕</li>
-                        <li>芳香能化濕</li>
-                        <li>健脾能去濕</li>
-                    </ul>
-                </div>
-                <h3>葛根的種類</h3>
-                <ul>
-                    <li>粉葛根</li>
-                    <li>柴葛根</li>
-                    <li>常用：野葛根</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Slide 11: 營衛失調 -->
-        <div class="slide">
-            <h1>營衛失調</h1>
-            <div class="content">
-                <h3>基本概念</h3>
-                <ul>
-                    <li><span class="highlight">營行脈中，衛行脈外</span></li>
-                    <li>風傷衛（外感較輕）</li>
-                    <li>寒傷營（外感較重）</li>
-                    <li>營衛都會受傷，只是程度不同</li>
-                </ul>
-                <div class="formula-box">
-                    <h4>營與衛的功能</h4>
-                    <p><span class="highlight">營</span>：營養物質，在血管內運行</p>
-                    <p><span class="highlight">衛</span>：防禦功能，主開合，管理汗孔</p>
-                </div>
-                <h3>營衛失調的表現</h3>
-                <ul>
-                    <li>陽浮而陰弱</li>
-                    <li>陽浮則熱自發</li>
-                    <li>陰弱則汗自出</li>
-                    <li>營衛失調 → 桂枝湯主之</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Slide 12: 總結 -->
-        <div class="slide">
-            <h1>本章總結</h1>
-            <div class="content">
-                <h3>核心要點</h3>
-                <ul>
-                    <li>治病要<span class="highlight">先截表再攻裡</span>，順序很重要</li>
-                    <li>誤治會導致邪氣內陷，出現各種變證</li>
-                    <li><span class="highlight">邪熱利</span>是誤下後熱邪下注的腹瀉</li>
-                    <li>葛根芩連湯治熱證下利（有表證）</li>
-                    <li>理中湯治寒證下利（中焦虛寒）</li>
-                    <li>脈象變化反映病邪的走向</li>
-                </ul>
-                <div class="formula-box">
-                    <h4>考試重點複習</h4>
-                    <p>✓ 辨證論治的原則</p>
-                    <p>✓ 誤治後的各種轉歸</p>
-                    <p>✓ 葛根芩連湯與理中湯的鑑別</p>
-                    <p>✓ 營衛失調的概念</p>
-                    <p>✓ 各方劑的主治證型與藥物組成</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="slide-number">
-        <span id="current">1</span> / <span id="total">12</span>
-    </div>
-
-    <div class="controls">
-        <button id="prev">◀ 上一頁</button>
-        <button id="next">下一頁 ▶</button>
-    </div>
-
-    <script>
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const totalSlides = slides.length;
-        const prevBtn = document.getElementById('prev');
-        const nextBtn = document.getElementById('next');
-        const currentNum = document.getElementById('current');
-        const totalNum = document.getElementById('total');
-
-        totalNum.textContent = totalSlides;
-
-        function showSlide(n) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (n + totalSlides) % totalSlides;
-            slides[currentSlide].classList.add('active');
-            currentNum.textContent = currentSlide + 1;
-            
-            prevBtn.disabled = currentSlide === 0;
-            nextBtn.disabled = currentSlide === totalSlides - 1;
-        }
-
-        prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
-        nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
-            if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
-        });
-
-        showSlide(0);
-    </script>
+<div class="wrap">
+<h1>退休試算：我的錢夠用嗎？</h1>
+<p class="sub">調整左邊的數字，右邊會即時算出你需要的年報酬率、資產能撐到幾歲，以及怎麼調整比較有效。</p>
+<div class="grid">
+<div>
+<div class="panel" id="inputs"></div>
+</div>
+<div>
+<div class="panel">
+<div class="hero">
+<div><h2>達成目標所需年報酬率</h2><div class="big" id="req">–</div></div>
+<div style="text-align:right"><span class="tag" id="tag"></span><div class="sub" id="verdict" style="margin:8px 0 0"></div></div>
+</div>
+<div class="kv" id="kv"></div>
+</div>
+<div class="panel"><h2>和市場比一比（近 20 年歷史年化報酬）</h2><div class="scroll"><svg id="gauge" viewBox="0 0 720 190" width="100%" role="img" aria-label="目標報酬率與各市場指數比較"></svg></div></div>
+<div class="panel"><h2>資產跑道（以你設定的預期報酬率推演）</h2><div class="scroll"><svg id="runway" viewBox="0 0 720 280" width="100%" role="img" aria-label="資產隨年齡變化圖"></svg></div><div id="runmsg" style="font-weight:600;margin-top:6px"></div></div>
+<div class="panel"><h2>想更輕鬆達成，可以這樣調</h2><ul class="tips" id="tips"></ul><p class="note">以名目金額計算，支出與年金依通膨調整，投入金額固定不隨通膨成長。歷史報酬僅供參考，不代表未來，也不是投資建議。</p></div>
+</div>
+</div>
+</div>
+<script>
+const F=[
+["age","現在年齡",30,18,70,1,"歲"],
+["ret","目標退休年齡",55,31,80,1,"歲"],
+["life","預期壽命",90,60,110,1,"歲"],
+["sav","目前可投資資產",1000000,0,30000000,50000,"NT$"],
+["mon","每月可投入",25000,0,500000,1000,"NT$"],
+["exp","退休後每月支出（今日幣值）",60000,0,500000,1000,"NT$"],
+["pen","退休後每月年金／被動收入（今日幣值）",15000,0,200000,1000,"NT$"],
+["inf","預期通膨率",2.6,0,8,.1,"%"],
+["rate","預期投資報酬率（資產跑道用）",7,0,15,.1,"%"],
+["rp","退休後資產報酬率",4,0,10,.1,"%"]
+];
+const S={};F.forEach(f=>S[f[0]]=f[2]);
+const BM=[["通膨",null,"inf"],["60/40 股債",7.7],["道瓊",9.6],["標普 500",10.5],["波克夏",10.9],["那斯達克",13.2],["台灣 50",14.9]];
+const $=id=>document.getElementById(id);
+const fmt=n=>{n=Math.round(n);const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(2)+" 億":a>=1e4?(n/1e4).toFixed(a>=1e6?0:1).replace(/\B(?=(\d{3})+(?!\d))/g,",")+" 萬":n.toLocaleString()};
+const box=$("inputs");
+F.forEach(([k,l,v,mn,mx,st,u])=>{
+ const d=document.createElement("div");d.className="f";
+ d.innerHTML=`<div class="r"><label for="n_${k}">${l}</label><span><input type="number" id="n_${k}" value="${v}" min="${mn}" max="${mx*(k==="sav"||k==="mon"||k==="exp"?10:1)}" step="${st}"> <small>${u}</small></span></div><input type="range" id="r_${k}" value="${v}" min="${mn}" max="${mx}" step="${st}" aria-label="${l}">`;
+ box.appendChild(d);
+ const n=d.querySelector("[type=number]"),r=d.querySelector("[type=range]");
+ const set=x=>{S[k]=+x;calc()};
+ r.oninput=()=>{n.value=r.value;set(r.value)};
+ n.oninput=()=>{if(n.value==="")return;r.value=n.value;set(n.value)};
+});
+// 模型
+function need(p){const n=p.ret-p.age,i=p.inf/100,rp=p.rp/100,D=Math.max(1,p.life-p.ret);
+ const N=Math.max(0,p.exp-p.pen)*12*Math.pow(1+i,n);let pv=0;
+ for(let y=D-1;y>=0;y--)pv=pv/(1+rp)+N*Math.pow(1+i,y);return {pv,N}}
+function fv(p,r){const n=p.ret-p.age;if(n<=0)return p.sav;const rm=Math.pow(1+r,1/12)-1;
+ const a=rm===0?12*n:(Math.pow(1+rm,12*n)-1)/rm;return p.sav*Math.pow(1+r,n)+p.mon*a}
+function solve(p,target){if(fv(p,-.2)>=target)return -.2;if(fv(p,.6)<target)return null;
+ let lo=-.2,hi=.6;for(let k=0;k<60;k++){const m=(lo+hi)/2;fv(p,m)>=target?hi=m:lo=m}return hi}
+function solveMon(p,r,target){const q={...p,mon:0};const base=fv(q,r);const unit=fv({...p,mon:1,sav:0},r);return Math.max(0,(target-base)/unit)}
+function calc(){
+ if(S.ret<=S.age)S.ret=S.age+1;if(S.life<=S.ret)S.life=S.ret+1;
+ const p=S,{pv,N}=need(p),n=p.ret-p.age,r=solve(p,pv);
+ let lvl,col,txt;
+ if(r===null){lvl="幾乎不可能";col="bad";txt="就算報酬很高也難以達成，建議調整下方條件。"}
+ else if(r<=0){lvl="已達成";col="ok";txt="即使資產完全不增值也夠用。"}
+ else{const x=r*100;
+  if(x<=p.inf)[lvl,col,txt]=["非常輕鬆","ok","只要跑贏通膨就夠了。"];
+  else if(x<=6)[lvl,col,txt]=["穩健可行","ok","債券加股票的穩健配置就有機會。"];
+  else if(x<=8)[lvl,col,txt]=["合理範圍","ok","接近 60/40 配置的歷史表現，持續投入即可。"];
+  else if(x<=11)[lvl,col,txt]=["偏積極","warn","需要長期接近美股大盤的表現，過程會有大幅波動。"];
+  else if(x<=14)[lvl,col,txt]=["困難","bad","需要持續打敗大盤，風險偏高。"];
+  else[lvl,col,txt]=["極不穩定","bad","要靠極端的報酬才行，建議先調整條件。"]}
+ $("req").textContent=r===null?">60%":r<=0?"0%":(r*100).toFixed(1)+"%";
+ $("req").style.color=`var(--${col})`;
+ const t=$("tag");t.textContent=lvl;t.style.color=`var(--${col})`;$("verdict").textContent=txt;
+ const fvu=fv(p,p.rate/100);
+ $("kv").innerHTML=[["退休時需要的資產",fmt(pv)],["退休首年每月需求（含通膨）",fmt(N/12)],["距離退休",n+" 年"],["依預期報酬將累積",fmt(fvu)]].map(a=>`<div><b>${a[1]}</b><span>${a[0]}</span></div>`).join("");
+ gauge(r,p);runway(p,pv);tips(p,pv,r);
+}
+function gauge(r,p){const W=720,x0=30,x1=690,X=v=>x0+(x1-x0)*Math.min(Math.max(v,0),20)/20;
+ let s=`<line x1="${x0}" x2="${x1}" y1="95" y2="95" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`;
+ for(let v=0;v<=20;v+=5)s+=`<text x="${X(v)}" y="180" text-anchor="middle" font-size="11" fill="var(--mute)">${v}%</text>`;
+ BM.forEach((b,i)=>{const v=b[2]?p.inf:b[1],up=i%2===0,y=up?60:130;
+  s+=`<line x1="${X(v)}" x2="${X(v)}" y1="95" y2="${up?72:118}" stroke="var(--mute)" stroke-width="1"/><circle cx="${X(v)}" cy="95" r="5" fill="var(--mute)"/>
+  <text x="${X(v)}" y="${up?58:134}" text-anchor="middle" font-size="12" fill="var(--ink)">${b[0]}</text><text x="${X(v)}" y="${up?44:148}" text-anchor="middle" font-size="11" fill="var(--mute)">${v.toFixed(1)}%</text>`});
+ if(r!==null){const v=Math.max(r*100,0);s+=`<circle cx="${X(v)}" cy="95" r="9" fill="var(--acc)" stroke="var(--panel)" stroke-width="3"/><text x="${Math.min(Math.max(X(v),40),680)}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--acc)">你的目標 ${(r*100).toFixed(1)}%</text><line x1="${X(v)}" x2="${X(v)}" y1="28" y2="86" stroke="var(--acc)" stroke-width="2"/>`}
+ $("gauge").innerHTML=s}
+function runway(p,target){const i=p.inf/100,r=p.rate/100,rp=p.rp/100,n=p.ret-p.age;
+ let w=p.sav,pts=[[p.age,w]],dead=null;const N=Math.max(0,p.exp-p.pen)*12*Math.pow(1+i,n);
+ for(let a=p.age;a<p.life;a++){
+  if(a<p.ret){const rm=Math.pow(1+r,1/12)-1;for(let m=0;m<12;m++)w=w*(1+rm)+p.mon}
+  else{const y=a-p.ret;w=(w-N*Math.pow(1+i,y))*(1+rp);if(w<0&&dead===null){dead=a;w=0}}
+  pts.push([a+1,w])}
+ const max=Math.max(target,...pts.map(q=>q[1]),1)*1.1,W=720,H=280,l=56,rr=704,t=14,b=250;
+ const X=a=>l+(rr-l)*(a-p.age)/(p.life-p.age),Y=v=>b-(b-t)*v/max;
+ let s="";for(let k=0;k<=4;k++){const v=max*k/4;s+=`<line x1="${l}" x2="${rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${fmt(v)}</text>`}
+ const step=Math.ceil((p.life-p.age)/8);for(let a=p.age;a<=p.life;a+=step)s+=`<text x="${X(a)}" y="268" text-anchor="middle" font-size="11" fill="var(--mute)">${a}</text>`;
+ s+=`<rect x="${X(p.ret)}" y="${t}" width="${rr-X(p.ret)}" height="${b-t}" fill="var(--acc)" opacity=".07"/>`;
+ s+=`<line x1="${l}" x2="${rr}" y1="${Y(target)}" y2="${Y(target)}" stroke="var(--warn)" stroke-dasharray="5 4"/><text x="${rr}" y="${Y(target)-5}" text-anchor="end" font-size="11" fill="var(--warn)">退休所需 ${fmt(target)}</text>`;
+ s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${pts.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}"/>`;
+ s+=`<text x="${X(p.ret)+6}" y="${t+12}" font-size="11" fill="var(--mute)">退休 ${p.ret} 歲</text>`;
+ $("runway").innerHTML=s;
+ const m=$("runmsg");
+ if(dead!==null){m.textContent=`以 ${p.rate}% 報酬推演，資產約在 ${dead} 歲用完，比預期壽命早 ${p.life-dead} 年。`;m.style.color="var(--bad)"}
+ else{m.textContent=`以 ${p.rate}% 報酬推演，資產可以撐過 ${p.life} 歲，到時還剩約 ${fmt(pts[pts.length-1][1])}。`;m.style.color="var(--ok)"}}
+function tips(p,target,r){const L=[],ref=.07;
+ if(r!==null&&r<=ref&&r>0){L.push("目前的目標落在合理範圍內，維持投入紀律就是最重要的事。")}
+ const need7=solveMon(p,ref,target);
+ if(need7>p.mon+1)L.push(`若只能期待 ${ref*100}% 報酬，每月需投入約 <b>NT$ ${Math.round(need7/1000)*1000>0?(Math.ceil(need7/1000)*1000).toLocaleString():0}</b>（比現在多 ${Math.ceil((need7-p.mon)/1000)*1000>0?(Math.ceil((need7-p.mon)/1000)*1000).toLocaleString():0}）。`);
+ for(let d=1;d<=15&&p.ret+d<p.life-1;d++){const q={...p,ret:p.ret+d},t=need(q).pv,rr=solve(q,t);if(rr!==null&&rr<=ref){if(!(r!==null&&r<=ref))L.push(`延後 <b>${d} 年</b>退休（${q.ret} 歲），所需報酬率會降到 ${(rr*100).toFixed(1)}%。`);break}}
+ const e2={...p,exp:p.exp*.9},t2=need(e2).pv,r2=solve(e2,t2);
+ if(r2!==null&&r!==null&&r>0)L.push(`每月支出減少 10%（約 NT$ ${Math.round(p.exp*.1).toLocaleString()}），所需報酬率可從 ${(r*100).toFixed(1)}% 降到 ${(Math.max(r2,0)*100).toFixed(1)}%。`);
+ const m2={...p,mon:p.mon*1.2},r3=solve(m2,target);
+ if(r3!==null&&r!==null&&r>0&&p.mon>0)L.push(`每月多投入 20%，所需報酬率會降到 ${(Math.max(r3,0)*100).toFixed(1)}%。`);
+ if(!L.length)L.push("目前條件已經很充裕，可以考慮提早退休或提高退休後的生活水準。");
+ $("tips").innerHTML=L.map(x=>`<li>${x}</li>`).join("")}
+calc();
+</script>
 </body>
 </html>
